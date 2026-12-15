@@ -41,3 +41,4 @@ print(f'Полные дубликаты строк: {full_duplicates} шт')
 for col in ('Row ID', 'Order ID'):
     if col in df.columns:
         print(f'Уникальных значений в {col}: {df[col].nunique()} из {len(df)}')
+
