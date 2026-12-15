@@ -16,7 +16,28 @@ def load_dataset(path:Path) -> pd.DataFrame:
 
 df = load_dataset(DATA_PATH)
 
+#Изучаем таблицу
 print("Размер таблицы (строки, столбцы):", df.shape)
 print('Название столбцов:')
 print(list(df.columns))
 print(df.head())
+
+# Сводка по пропускам + паспорт столбцов
+missed_and_duplicated = pd.DataFrame({
+    'dtypes': df.dtypes,
+    'missing_cnt': df.isnull().sum(),
+    'missing_pct':df.isnull().mean().round(2),
+    'nunique':df.nunique(dropna=True)
+     })
+
+print('Сводка по пропускам + паспорт столбцов')
+print(missed_and_duplicated)
+
+# Полные дубликаты строк
+full_duplicates = df.duplicated().sum()
+print(f'Полные дубликаты строк: {full_duplicates} шт')
+
+# Проверка ключевых полей (если есть Row ID / Order ID)
+for col in ('Row ID', 'Order ID'):
+    if col in df.columns:
+        print(f'Уникальных значений в {col}: {df[col].nunique()} из {len(df)}')
