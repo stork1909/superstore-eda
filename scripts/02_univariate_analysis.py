@@ -46,6 +46,7 @@ quantiles = df[num_col].quantile([0.01,0.05,0.25,0.5,0.75,0.95,0.99]).T
 quantiles['mean'] = df[num_col].mean().round(2)
 quantiles['median'] = df[num_col].median().round(2)
 quantiles['skew'] = df[num_col].skew().round(2)
+quantiles['variance'] = df[num_col].var().round(2)
 
 print("=== РАСШИРЕННОЕ РАСПРЕДЕЛЕНИЕ ЧИСЛОВЫХ ПРИЗНАКОВ ===")
 print(quantiles.round(2))
